@@ -1,0 +1,149 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "packaging-data",
+  "description": "外包装审核输入数据（由审核人从资料中提取后填写，只记录事实，不填推断）",
+  "type": "object",
+  "required": ["product", "markets", "marks"],
+  "properties": {
+    "product": {
+      "type": "object",
+      "required": ["model", "name"],
+      "properties": {
+        "model": {"type": "string", "description": "产品型号"},
+        "name": {"type": "string", "description": "产品名称"},
+        "category": {"type": "string", "description": "品类: 消费电子/无线/含电池/电源适配器/儿童等"},
+        "wireless": {"type": "boolean", "description": "是否含无线射频发射"},
+        "is_eee": {"type": "boolean", "description": "是否为电气电子设备(EEE)，默认true"},
+        "has_battery": {"type": "boolean"},
+        "manufacturer_on_pack": {"type": "boolean"}
+      }
+    },
+    "markets": {
+      "type": "array",
+      "description": "目标市场代码: EU/GB/US/CA/CN/KR/JP/AU/TW/BR/MX/ES/EAEU/RU/DE",
+      "items": {"type": "string"}
+    },
+    "languages": {
+      "type": "array",
+      "description": "资料中实际包含的语言: en/zh-CN/zh-TW/ja/ko/fr/es/pt/de/ru/it",
+      "items": {"type": "string"}
+    },
+    "marks": {
+      "type": "array",
+      "description": "识别到的标识记录",
+      "items": {
+        "type": "object",
+        "required": ["type", "present"],
+        "properties": {
+          "type": {"type": "string", "description": "标识类型: CE/UKCA/WEEE/WEEE_BATTERY/RCM/CCC/EAC/KC/PSE_DIAMOND/PSE_CIRCLE/GITEKI/BSMI/NCC/INMETRO/NOM/FCC_ID/FCC_SDOC/UL/SRRC/IC/ISED"},
+          "present": {"type": "boolean"},
+          "location": {"type": "string", "description": "product/packaging/manual/insert/warranty"},
+          "on_product": {"type": "boolean"},
+          "size_mm": {"type": "number", "description": "标识高度/尺寸（实测或设计稿标注）"},
+          "format_ok": {"type": "boolean"},
+          "has_bar": {"type": "boolean", "description": "WEEE 符号是否带实心横条"},
+          "has_suffix": {"type": "boolean", "description": "CCC 是否带 S/F 后缀"},
+          "permanent": {"type": "boolean", "description": "RCM 是否永久附着"},
+          "cert_code": {"type": "string", "description": "认证编号/检验标识号"},
+          "pse_type": {"type": "string", "description": "diamond/circle"},
+          "fcc_id": {"type": "string", "description": "FCC ID 编号，如 FAA-123456"},
+          "cert_id": {"type": "string", "description": "IC/ISED 编号，如 IC: 1234A-5678"},
+          "statement": {"type": "string", "description": "SDoC 合规声明文字"},
+          "file_number": {"type": "string", "description": "UL 文件号 E 号"},
+          "ratio_to_cell_area": {"type": "number", "description": "电池符号占电池最大侧面面积比"},
+          "cylindrical": {"type": "boolean"}
+        }
+      }
+    },
+    "battery": {
+      "type": "object",
+      "properties": {
+        "has_battery": {"type": "boolean"},
+        "rechargeable": {"type": "boolean"},
+        "capacity": {"type": "string", "description": "如 5000mAh"},
+        "capacity_values": {"type": "array", "items": {"type": "string"}, "description": "不同位置出现的容量值"},
+        "chemistry": {"type": "string", "description": "如 Li-ion"},
+        "manufacturer": {"type": "string"},
+        "battery_type": {"type": "string"},
+        "production_place": {"type": "string"},
+        "production_date": {"type": "string"},
+        "weight": {"type": "string"},
+        "heavy_metal_exceed": {"type": "boolean"},
+        "heavy_metal_symbol_present": {"type": "boolean"},
+        "qr_code": {"type": "boolean"},
+        "non_rechargeable_marked": {"type": "boolean"}
+      }
+    },
+    "claims": {
+      "type": "object",
+      "description": "参数声明与关键信息存在性",
+      "properties": {
+        "model": {"type": "array", "items": {"type": "string"}, "description": "不同位置的型号值"},
+        "voltage": {"type": "array", "items": {"type": "string"}},
+        "capacity": {"type": "array", "items": {"type": "string"}},
+        "manufacturer": {"type": "object", "properties": {"name": {"type": "string"}, "address": {"type": "string"}}},
+        "eu_responsible_person": {"type": "object", "properties": {"name": {"type": "string"}, "address": {"type": "string"}, "email": {"type": "string"}}},
+        "uk_responsible_person": {"type": "object", "properties": {"name": {"type": "string"}, "address": {"type": "string"}}},
+        "us_responsible_party": {"type": "object", "properties": {"name": {"type": "string"}, "address": {"type": "string"}}},
+        "has_safety_warning": {"type": "boolean"},
+        "safety_warning_lang_ok": {"type": "boolean"},
+        "energy_label_required": {"type": "boolean"},
+        "energy_label_present": {"type": "boolean"},
+        "ppwr_marking": {"type": "boolean"},
+        "ccc_required": {"type": "boolean"},
+        "chinese_label_present": {"type": "boolean"},
+        "korean_label_present": {"type": "boolean"},
+        "korea_recycling_mark": {"type": "boolean"},
+        "pse_type": {"type": "string"},
+        "japanese_label_present": {"type": "boolean"},
+        "responsible_supplier": {"type": "boolean"},
+        "traditional_chinese_present": {"type": "boolean"},
+        "prop65_required": {"type": "boolean"},
+        "prop65_warning_present": {"type": "boolean"},
+        "un38_3_marking_present": {"type": "boolean"},
+        "ices_declaration_present": {"type": "boolean"},
+        "bilingual_fr_present": {"type": "boolean"},
+        "es_packaging_recycling_mark": {"type": "boolean"}
+      }
+    },
+    "texts": {
+      "type": "array",
+      "description": "资料文本块（用于语言/原产地/文字匹配）",
+      "items": {
+        "type": "object",
+        "properties": {
+          "location": {"type": "string"},
+          "text": {"type": "string"},
+          "translated": {"type": "string"}
+        }
+      }
+    },
+    "text_errors": {
+      "type": "array",
+      "description": "人工发现的文字错误",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {"type": "string"}, "location": {"type": "string"},
+          "suggested": {"type": "string"}, "type": {"type": "string"},
+          "severity": {"type": "string"}, "issue": {"type": "string"},
+          "basis": {"type": "string"}, "remediation": {"type": "string"}
+        }
+      }
+    },
+    "manual_findings": {
+      "type": "array",
+      "description": "人工复核补充的条目（视觉类/无法自动判定的）",
+      "items": {
+        "type": "object",
+        "properties": {
+          "module": {"type": "string"}, "location": {"type": "string"},
+          "category": {"type": "string"}, "issue": {"type": "string"},
+          "basis": {"type": "string"}, "severity": {"type": "string"},
+          "remediation": {"type": "string"}, "status": {"type": "string"},
+          "evidence": {"type": "string"}
+        }
+      }
+    }
+  }
+}

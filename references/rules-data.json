@@ -1,0 +1,241 @@
+{
+  "meta": {
+    "version": "2026.12",
+    "last_verified": "2026-12-29",
+    "severity_levels": ["致命", "严重", "一般", "建议"],
+    "status_values": ["FAIL", "WARN", "NEED_CONFIRM", "PASS"]
+  },
+  "marks": {
+    "CE": {
+      "market": "EU",
+      "name_zh": "CE 标志",
+      "regulation": "EC 765/2008 第30条+附件II；RED 2014/53/EU、LVD 2014/35/EU、EMC 2014/30/EU、RoHS 2011/65/EU",
+      "min_height_mm": 5,
+      "must_be_on_product_if_feasible": true,
+      "allowed_locations": ["product", "manual", "packaging"],
+      "placement_requirement": "产品本体或铭牌优先；不可行时可贴包装与随附文件",
+      "severity_missing": "致命",
+      "severity_size": "严重",
+      "severity_format": "严重",
+      "remediation": "按 EC 765/2008 附件 II 比例重制 CE 标志，确保高度 ≥5mm、字母间距正确、清晰不可擦除；可行时优先贴在产品/铭牌。"
+    },
+    "UKCA": {
+      "market": "GB",
+      "name_zh": "UKCA 标志",
+      "regulation": "GOV.UK「Using the UKCA marking」；英国产品安全法规（SI 2019/696 等）",
+      "min_height_mm": 5,
+      "required_if_market": ["UK", "GB"],
+      "ce_accepted_in_gb": true,
+      "ce_availability_note": "2023-08-01 起，GB 对多数 CE 覆盖产品无限期承认 CE 标志，CE 与 UKCA 均可",
+      "ukrp_required_for_non_uk_manufacturer": true,
+      "packaging_label_deadline": "2027-12-31T23:00:00+00:00",
+      "severity_missing": "致命",
+      "severity_size": "严重",
+      "remediation": "GB 市场须有 CE 或 UKCA；使用 UKCA 时高度≥5mm、清晰不可擦除；境外制造商须指定 UKRP 并在标签/文件上标注其名称与地址。"
+    },
+    "WEEE": {
+      "market": "EU",
+      "name_zh": "WEEE 划线垃圾桶（EEW）符号",
+      "regulation": "WEEE 指令 2012/19/EU 附件 IX；EN 50419:2022",
+      "must_be_on_product_if_feasible": true,
+      "allowed_locations": ["product", "manual", "packaging", "warranty"],
+      "bar_required": true,
+      "note": "2005-08-13 后投放市场的 EEE 须在符号下加实心横条；电池的划线垃圾桶不带横条，两者不可互换",
+      "severity_missing": "致命",
+      "severity_format": "严重",
+      "remediation": "在合适位置（优先产品本体）加贴符合 EN 50419:2022 的划线带轮垃圾桶符号，下加实心横条；并标生产商/进口商信息与回收说明。"
+    },
+    "WEEE_BATTERY": {
+      "market": "EU",
+      "name_zh": "电池划线垃圾桶（单独收集标志）",
+      "regulation": "(EU) 2023/1542 第13条+附件VI；2025-08-18 起强制",
+      "bar_required": false,
+      "min_ratio": 0.03,
+      "min_ratio_cylindrical": 0.015,
+      "max_mm": 50,
+      "min_if_on_packaging_mm": 10,
+      "heavy_metal_symbols": "Cd>0.002% 或 Pb>0.004%（或 Hg>0.0005%）须在符号下方标 Cd/Pb/Hg，面积≥符号 1/4",
+      "heavy_metal_min_area_ratio": 0.25,
+      "severity_missing": "致命",
+      "severity_format": "严重",
+      "remediation": "电池（含内置）须标划线带轮垃圾桶符号（无横条），尺寸≥电池最大一侧面积 3%（圆柱≥1.5%）；小到 <4.7×4.7mm 时改在包装上≥10×10mm；重金属超标时在符号下标 Cd/Pb/Hg。"
+    },
+    "RCM": {
+      "market": "AU",
+      "name_zh": "RCM 标志",
+      "regulation": "AS/NZS 4417.1/.2；EESS（电气设备安全系统）",
+      "min_height_mm": 3,
+      "permanent": true,
+      "supplier_registration_required": true,
+      "note": "RCM 须永久附着在产品本体/铭牌，不可用可撕贴纸；须在 EESS 数据库注册责任供应商，并含供应商编号",
+      "severity_missing": "致命",
+      "severity_format": "严重",
+      "remediation": "在设备本体或铭牌永久施加 RCM 标志（AS/NZS 4417.1），确保责任供应商已在 EESS 注册并标注供应商编号；不得使用可揭除标签。"
+    },
+    "CCC": {
+      "market": "CN",
+      "name_zh": "CCC 认证标志",
+      "regulation": "强制性产品认证实施规则（CNCA）；2018 年后统一标志",
+      "suffix_forbidden": ["S", "F", "EMC"],
+      "note": "目录内产品须加施 CCC 标志；2018 年后不再带 S/F 等细分后缀；可模压/印刷/粘贴",
+      "severity_missing": "致命",
+      "severity_format": "严重",
+      "remediation": "按强制性产品认证实施规则加施 CCC 标志（统一标志，不得带旧版 S/F 后缀），并确保与证书编号对应。"
+    },
+    "EAC": {
+      "market": "EAEU",
+      "name_zh": "EAC 欧亚合格标志",
+      "regulation": "TR CU 技术法规（004/2011、020/2011、037/2016 等）；标志规范由 EAEU 统一规定",
+      "min_height_mm": 5,
+      "square": true,
+      "note": "三个等宽等高铁角字母 E/A/C 组成正方形，不得变形；单色高对比；贴产品本体或最小销售包装，不得仅贴运输外箱",
+      "severity_missing": "致命",
+      "severity_format": "严重",
+      "remediation": "按 EAEU 规范重制 EAC 标志（正方形、≥5mm、高对比、直角几何字体），施加在产品本体或最小销售包装上，并配俄语信息。"
+    },
+    "KC": {
+      "market": "KR",
+      "name_zh": "KC 标志",
+      "regulation": "韩国电气用品及生活用品安全管理法 / 电波法",
+      "cert_code_required": true,
+      "note": "须含认证机构代码/认证编号；标签须有韩文信息",
+      "severity_missing": "致命",
+      "severity_format": "严重",
+      "remediation": "加施 KC 标志并标注认证编号；确保韩文产品名称、型号、参数与警示语齐全。"
+    },
+    "PSE_DIAMOND": {
+      "market": "JP",
+      "name_zh": "PSE 菱形（特定电气用品）",
+      "regulation": "日本电气用品安全法（DENAN）",
+      "note": "特定电气用品 116 项须用菱形 PSE（第三方认证）；须标名义（制造商/进口商）名称",
+      "severity_missing": "致命",
+      "severity_format": "严重",
+      "remediation": "确认产品属于特定电气用品时，须取得第三方认证并使用菱形 PSE 标志，同时标注名义名称与日语说明。"
+    },
+    "PSE_CIRCLE": {
+      "market": "JP",
+      "name_zh": "PSE 圆形（非特定电气用品）",
+      "regulation": "日本电气用品安全法（DENAN）",
+      "note": "非特定电气用品 341 项用圆形 PSE（自主声明）",
+      "severity_missing": "致命",
+      "severity_format": "严重",
+      "remediation": "非特定电气用品须用圆形 PSE 标志并完成自主符合性确认。"
+    },
+    "GITEKI": {
+      "market": "JP",
+      "name_zh": "技適マーク（无线电法）",
+      "regulation": "日本电波法 / 无线电设备技术适合证明",
+      "note": "须标技適マーク与型式适合证明番号（R 符号）",
+      "severity_missing": "致命",
+      "severity_format": "严重",
+      "remediation": "无线电产品须取得技適认证，标注技適マーク与 R 编号。"
+    },
+    "BSMI": {
+      "market": "TW",
+      "name_zh": "BSMI 商品检验标识",
+      "regulation": "中国台湾《商品检验法》及应施检验商品品目",
+      "cert_code_required": true,
+      "note": "须含商品检验标识号（如 BSMI RXXXXX）；标在产品本体/包装",
+      "severity_missing": "致命",
+      "severity_format": "严重",
+      "remediation": "加施 BSMI 商品检验标识并标注检验标识号；补充繁体中文商品标示。"
+    },
+    "NCC": {
+      "market": "TW",
+      "name_zh": "NCC 审验标识",
+      "regulation": "中国台湾《电信管理法》/ 电信管制射频器材审验",
+      "cert_code_required": true,
+      "note": "无线产品须标 NCC 认证编号（如 CCAB19LPxxx）",
+      "severity_missing": "致命",
+      "severity_format": "严重",
+      "remediation": "无线产品须取得 NCC 审验，包装/产品标注 NCC 认证编号。"
+    },
+    "INMETRO": {
+      "market": "BR",
+      "name_zh": "INMETRO 标识",
+      "regulation": "巴西 INMETRO 强制认证（Portaria）",
+      "cert_code_required": true,
+      "language": "pt-BR",
+      "note": "标签须葡萄牙语：名称、型号、批次、技术参数、合规证书编号",
+      "severity_missing": "致命",
+      "severity_format": "严重",
+      "remediation": "加贴 INMETRO 标志与认证编号；标签须为葡萄牙语并含完整技术参数。"
+    },
+    "NOM": {
+      "market": "MX",
+      "name_zh": "NOM 标志",
+      "regulation": "墨西哥 NOM-024-SCFI-2013 等",
+      "language": "es-MX",
+      "note": "须 NOM 标志+标准号；标签须西班牙语：进口商、型号、电压、功率、产地",
+      "severity_missing": "致命",
+      "severity_format": "严重",
+      "remediation": "加贴 NOM 标志并标注标准号；补充西班牙语信息（进口商、型号、电压、功率、产地）。"
+    },
+    "FCC_ID": {
+      "market": "US",
+      "name_zh": "FCC ID",
+      "regulation": "47 CFR §2.925 / §15.19 等；Part 15 认证（Certification）",
+      "id_format_regex": "^[A-Z0-9]{3,5}-[A-Z0-9]{2,14}$",
+      "note": "有意辐射体须标 FCC ID，格式 \"FCC ID: XXXXX-XXXXX\"；无需放大可辨认；允许电子标签（屏幕）",
+      "severity_missing": "致命",
+      "severity_format": "严重",
+      "remediation": "无线发射设备须取得 FCC ID 认证并在产品/包装标注 \"FCC ID: 公司码-产品码\"（§2.925）；有屏幕可用电子标签。"
+    },
+    "FCC_SDOC": {
+      "market": "US",
+      "name_zh": "FCC SDoC 合规声明",
+      "regulation": "47 CFR §2.1074 / §15.19",
+      "statement_must_contain": ["This device complies with Part 15 of the FCC Rules"],
+      "note": "无意辐射体不强制印 FCC 标志，但包装/说明书须有合规声明文字；须列美国境内 Responsible Party 信息",
+      "severity_missing": "严重",
+      "severity_format": "严重",
+      "remediation": "在包装/说明书加入 47 CFR §15.19 要求的合规声明文字，并列出美国境内责任方名称与地址。"
+    },
+    "UL": {
+      "market": "US",
+      "name_zh": "UL 认证标志",
+      "regulation": "UL 969 / UL 62368-1 等（非法律强制，渠道/平台要求）",
+      "file_number_required": true,
+      "note": "列名标志（UL Listed/cUL）或认可标志（UR），须含 UL 文件号（E 号）与型号；清晰可辨",
+      "severity_missing": "一般",
+      "severity_format": "一般",
+      "remediation": "若宣称 UL，须取得对应 UL 列名/认可并印标志（含文件号与型号）；仅测试报告不得印列名标志。"
+    }
+  },
+  "language": {
+    "EU": {
+      "official_language_required": true,
+      "note": "标签/说明书/安全信息须以销售成员国官方语言提供",
+      "severity": "严重"
+    },
+    "GB": {"severity": "建议"},
+    "US": {"severity": "严重", "note": "安全警告与 FCC 声明须英文"},
+    "CA": {"severity": "严重", "note": "强制标签信息须英法双语"},
+    "CN": {"severity": "严重", "note": "商标示须简体中文"},
+    "KR": {"severity": "严重", "note": "标签须韩文"},
+    "JP": {"severity": "严重", "note": "标签须日语"},
+    "AU": {"severity": "建议", "note": "英文"},
+    "TW": {"severity": "严重", "note": "须繁体中文"},
+    "BR": {"severity": "严重", "note": "须葡萄牙语"},
+    "MX": {"severity": "严重", "note": "须西班牙语"},
+    "ES": {"severity": "严重", "note": "须西班牙语"},
+    "EAEU": {"severity": "严重", "note": "须俄语"},
+    "RU": {"severity": "严重", "note": "须俄语"}
+  },
+  "generic_rules": {
+    "origin_marking": {
+      "required_markets": ["US", "CN", "MX", "BR", "AU", "JP", "KR", "TW", "GB", "EU", "CA", "EAEU", "RU", "ES"],
+      "markers": ["Made in China", "Made in China/中国制造", "原产地", "产地", "Country of Origin"],
+      "severity": "严重",
+      "remediation": "包装须清晰标注原产地（如 \"Made in China\"），与报关信息一致。"
+    },
+    "model_consistency": {"severity": "严重", "remediation": "统一包装、说明书与认证文件中的型号写法。"},
+    "voltage_consistency": {"severity": "严重", "remediation": "核对额定电压/功率/容量参数，确保包装、说明书与证书/DoC 一致。"},
+    "capacity_consistency": {"severity": "严重", "remediation": "核对电池容量（mAh/Ah/Wh）标称值，与电池规格一致，禁止虚标。"}
+  },
+  "battery": {
+    "capacity_date": "2026-08-18",
+    "general_info_date": "2026-08-18",
+    "qr_code_date": "2027-02-18"
+  }
+}
